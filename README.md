@@ -1,10 +1,15 @@
-# Kindle Drop
+<p align="center"><img src="docs/icon.png" width="128" alt="Kindle Drop icon"></p>
 
-Kindle Drop is a small Mac app that sends EPUB books to a Kindle. You drop a book on its window, click **Send**, and it emails the book from your Gmail to your Kindle's Send to Kindle address. The app is a couple of megabytes and runs on macOS 12 or newer, on Apple silicon and Intel Macs.
+<h1 align="center">Kindle Drop</h1>
+
+<p align="center"><b>Send books to your Kindle with one drop.</b><br>
+<a href="https://github.com/lbhickman/kindle-drop/releases/latest/download/Kindle-Drop-mac.zip">Download for Mac</a> · <a href="https://lbhickman.github.io/kindle-drop/">Website</a> · <a href="https://buymeacoffee.com/lbrianhickman">Buy me a coffee</a></p>
+
+Kindle Drop is a small, free Mac app that sends EPUB books to a Kindle. You drop a book on its window, click **Send**, and it emails the book from your Gmail to your Kindle's Send to Kindle address. The app is a couple of megabytes and runs on macOS 12 or newer, on Apple silicon and Intel Macs.
 
 ## Install
 
-1. On this page, click **Releases** (on the right), then download **Kindle-Drop-…-mac.zip** from the newest release.
+1. Click **[Download for Mac](https://github.com/lbhickman/kindle-drop/releases/latest/download/Kindle-Drop-mac.zip)**.
 2. Open the zip if your Mac didn't already, and drag **Kindle Drop** into your **Applications** folder.
 3. Double-click Kindle Drop. Because it isn't from the App Store, macOS shows a warning the first time. Click **Done** (not Move to Trash).
 4. Open **System Settings**, click **Privacy & Security**, scroll down, and click **Open Anyway** next to the line about Kindle Drop. Enter your Mac password if asked, then click **Open Anyway** again.
@@ -34,7 +39,11 @@ Drag an EPUB onto the window (or click **Choose…**), then click **Send**. Book
 - **After an update:** macOS may ask once whether Kindle Drop can use its saved password. Click **Always Allow**.
 - **Removing it:** Drag Kindle Drop from Applications to the Trash. Its saved password appears in Keychain Access as "Kindle Drop (Gmail app password)" if you want to delete that too.
 
-Kindle Drop isn't made by or connected with Amazon.
+## Support
+
+Kindle Drop is free. If it saves you some time, you can [buy me a coffee](https://buymeacoffee.com/lbrianhickman).
+
+Kindle Drop isn't made by or affiliated with Amazon. Kindle is a trademark of Amazon.com, Inc.
 
 ## Building it yourself
 

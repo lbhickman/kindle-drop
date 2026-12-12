@@ -24,6 +24,9 @@ jobs:
         run: |
           VERSION="$(cat VERSION.txt)"
           ditto -c -k --sequesterRsrc --keepParent "build/Kindle Drop.app" "Kindle-Drop-$VERSION-mac.zip"
+          # Same file under a fixed name, so the website's download link
+          # (releases/latest/download/Kindle-Drop-mac.zip) always works.
+          cp "Kindle-Drop-$VERSION-mac.zip" Kindle-Drop-mac.zip
           echo "ZIP=Kindle-Drop-$VERSION-mac.zip" >> "$GITHUB_ENV"
           ls -lh "Kindle-Drop-$VERSION-mac.zip"
 
@@ -41,6 +44,8 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "$TAG is already released; nothing to publish."
           else
-            gh release create "$TAG" "$ZIP" --target "$GITHUB_SHA" \
+            gh release create "$TAG" "$ZIP" Kindle-Drop-mac.zip --target "$GITHUB_SHA" \
               --title "Kindle Drop $TAG" --notes-file RELEASE_NOTES.md
           fi
+          # Make sure the fixed-name download is on this version's release.
+          gh release upload "$TAG" Kindle-Drop-mac.zip --clobber
