@@ -18,11 +18,12 @@ You only do steps 3 and 4 once. After that, Kindle Drop opens normally.
 
 ## Set up (first launch)
 
-The Setup screen has three steps.
+The Setup screen has two steps.
 
-1. **Your Kindle's email address.** Click **Open Amazon's Send to Kindle page**, sign in to Amazon, copy the address for your Kindle (it ends in @kindle.com), and paste it in.
-2. **Your Gmail.** Enter your Gmail address and a Gmail **app password**, not your regular password. Click **Make an app password** to create one; Google only offers app passwords when 2-Step Verification is on for your account. Paste the 16 letters Google shows you (spaces are fine).
-3. **Let Amazon accept mail from your Gmail.** Click **Open Amazon's approved sender list**, go to **Preferences**, then **Personal Document Settings**, then **Approved Personal Document E-mail List**, and add your Gmail address. Amazon ignores mail from addresses that aren't on this list.
+1. **Your Gmail.** Enter your Gmail address and a Gmail **app password**, not your regular password. Click **Make an app password** to create one; Google only offers app passwords when 2-Step Verification is on for your account. Paste the 16 letters Google shows you (spaces are fine).
+2. **Your Kindle on Amazon.** Click **Open Amazon** and sign in to Amazon in the window that opens. Kindle Drop never sees your Amazon password. When your Kindle's address shows on the page, click **Use this address**. Then click **Copy** next to your Gmail address, and on Amazon's page click **Add a new approved e-mail address**, paste, and click **Add**. Amazon ignores mail from addresses that aren't on this approved list. When the window shows your Gmail as approved, click **Done**.
+
+If you'd rather use your own web browser, click **Use my web browser instead**. On Amazon's Preferences page, open **Personal Document Settings**, copy your Kindle's address (it ends in @kindle.com) into Setup, and add your Gmail to the **Approved Personal Document E-mail List**.
 
 Click **Check Gmail Sign-In** to test it, then **Save**. The app password is kept in your Mac's keychain, so you stay signed in. The gear button at the bottom right brings Setup back any time.
 

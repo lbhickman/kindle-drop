@@ -12,11 +12,9 @@ struct StatusMessage {
 }
 
 enum Links {
-    /// Amazon's page that shows each Kindle's Send to Kindle email address.
-    static let kindleAddress = URL(string: "https://www.amazon.com/sendtokindle/email")!
-    /// Manage Your Content and Devices. The approved sender list is under
-    /// Preferences > Personal Document Settings.
-    static let approvedSenders = URL(string: "https://www.amazon.com/mycd")!
+    /// Manage Your Content and Devices > Preferences. Its Personal Document
+    /// Settings section shows the Send to Kindle address and the approved list.
+    static let amazonSettings = URL(string: "https://www.amazon.com/hz/mycd/myx#/home/settings/payment")!
     /// Google's page for making an app password (needs 2-Step Verification).
     static let appPasswords = URL(string: "https://myaccount.google.com/apppasswords")!
 }
@@ -29,6 +27,9 @@ final class AppState: ObservableObject {
     @Published var status: StatusMessage?
     @Published var isSending = false
     @Published var showingSetup = false
+    /// What's typed on the Setup screen, before Save.
+    @Published var draftKindle = ""
+    @Published var draftGmail = ""
 
     private let defaults = UserDefaults.standard
 
@@ -47,7 +48,7 @@ final class AppState: ObservableObject {
     }
 
     static var version: String {
-        return Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.1.0"
+        return Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.2.0"
     }
 
     static func looksLikeEmail(_ text: String) -> Bool {

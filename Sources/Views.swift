@@ -158,8 +158,6 @@ struct BookRow: View {
 
 struct SetupView: View {
     @EnvironmentObject var state: AppState
-    @State private var kindle = ""
-    @State private var gmail = ""
     @State private var password = ""
     @State private var message: StatusMessage?
     @State private var checking = false
@@ -168,18 +166,8 @@ struct SetupView: View {
         VStack(alignment: .leading, spacing: 18) {
             Text("Setup").font(.title2).bold()
 
-            step(number: 1, title: "Your Kindle's email address") {
-                Button("Open Amazon's Send to Kindle page") { state.open(Links.kindleAddress) }
-                    .buttonStyle(LinkButtonStyle())
-                Text("Copy the address for your Kindle and paste it here.")
-                    .font(.caption).foregroundColor(.secondary)
-                TextField("name_abc123@kindle.com", text: $kindle)
-                    .textFieldStyle(RoundedBorderTextFieldStyle())
-                    .disableAutocorrection(true)
-            }
-
-            step(number: 2, title: "Your Gmail") {
-                TextField("you@gmail.com", text: $gmail)
+            step(number: 1, title: "Your Gmail") {
+                TextField("you@gmail.com", text: $state.draftGmail)
                     .textFieldStyle(RoundedBorderTextFieldStyle())
                     .disableAutocorrection(true)
                 SecureField(state.hasPassword ? "App password (saved; leave blank to keep it)"
@@ -194,12 +182,19 @@ struct SetupView: View {
                 }
             }
 
-            step(number: 3, title: "Let Amazon accept mail from your Gmail") {
-                Button("Open Amazon's approved sender list") { state.open(Links.approvedSenders) }
-                    .buttonStyle(LinkButtonStyle())
-                Text("Go to Preferences, then Personal Document Settings, then Approved Personal Document E-mail List, and add your Gmail address.")
+            step(number: 2, title: "Your Kindle on Amazon") {
+                Text("Sign in to Amazon in Kindle Drop's window. It finds your Kindle's address and helps you approve your Gmail, so Amazon accepts the books.")
                     .font(.caption).foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+                HStack(spacing: 10) {
+                    Button("Open Amazon") { AmazonHelper.shared.show(state: state) }
+                    Button("Use my web browser instead") { state.open(Links.amazonSettings) }
+                        .buttonStyle(LinkButtonStyle())
+                        .font(.caption)
+                }
+                TextField("Kindle address (ends in @kindle.com)", text: $state.draftKindle)
+                    .textFieldStyle(RoundedBorderTextFieldStyle())
+                    .disableAutocorrection(true)
             }
 
             StatusLine(status: message)
@@ -219,8 +214,8 @@ struct SetupView: View {
         .padding(24)
         .frame(width: 470)
         .onAppear {
-            kindle = state.kindleAddress
-            gmail = state.gmailAddress
+            state.draftKindle = state.kindleAddress
+            state.draftGmail = state.gmailAddress
         }
     }
 
@@ -233,7 +228,7 @@ struct SetupView: View {
     }
 
     private func save() {
-        if let problem = state.saveSetup(kindle: kindle, gmail: gmail, password: password) {
+        if let problem = state.saveSetup(kindle: state.draftKindle, gmail: state.draftGmail, password: password) {
             message = StatusMessage(kind: .error, text: problem)
         } else {
             password = ""
@@ -242,7 +237,7 @@ struct SetupView: View {
     }
 
     private func check() {
-        let address = gmail.trimmingCharacters(in: .whitespacesAndNewlines)
+        let address = state.draftGmail.trimmingCharacters(in: .whitespacesAndNewlines)
         guard AppState.looksLikeEmail(address) else {
             message = StatusMessage(kind: .error, text: "Enter your Gmail address first.")
             return
