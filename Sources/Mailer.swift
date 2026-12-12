@@ -8,7 +8,7 @@ struct MailSettings {
 }
 
 enum MailError: LocalizedError {
-    case notEPUB(String)
+    case unsupported(String)
     case unreadable(String)
     case tooLarge(String, Int)
     case signInRejected
@@ -18,8 +18,8 @@ enum MailError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .notEPUB(let name):
-            return "\(name) isn't an EPUB file."
+        case .unsupported(let name):
+            return "\(name) isn't an EPUB or PDF."
         case .unreadable(let name):
             return "Couldn't open \(name)."
         case .tooLarge(let name, let megabytes):
@@ -45,11 +45,36 @@ enum Mailer {
     static let curlPath = "/usr/bin/curl"
     static let appName = "Kindle Drop"
 
+    /// File types Amazon's Send to Kindle accepts by email, with their MIME types.
+    /// The app only mentions EPUB and PDF, but takes all of these.
+    static let fileTypes: [String: String] = [
+        "epub": "application/epub+zip",
+        "pdf": "application/pdf",
+        "txt": "text/plain",
+        "rtf": "application/rtf",
+        "html": "text/html",
+        "htm": "text/html",
+        "jpg": "image/jpeg",
+        "jpeg": "image/jpeg",
+        "png": "image/png",
+        "gif": "image/gif",
+        "bmp": "image/bmp",
+    ]
+
+    static func canSend(_ url: URL) -> Bool {
+        return fileTypes[url.pathExtension.lowercased()] != nil
+    }
+
+    static func mimeType(forFileName name: String) -> String {
+        let ext = URL(fileURLWithPath: name).pathExtension.lowercased()
+        return fileTypes[ext] ?? "application/octet-stream"
+    }
+
     // MARK: Sending
 
     static func send(file: URL, settings: MailSettings) throws {
         let name = file.lastPathComponent
-        guard file.pathExtension.lowercased() == "epub" else { throw MailError.notEPUB(name) }
+        guard canSend(file) else { throw MailError.unsupported(name) }
 
         let fileData: Data
         do {
@@ -177,7 +202,7 @@ enum Mailer {
         head += "Sent with \(appName).\r\n"
         head += "\r\n"
         head += "--\(boundary)\r\n"
-        head += "Content-Type: application/epub+zip; name=\"\(encodeHeaderText(cleanName, quoted: true))\"\r\n"
+        head += "Content-Type: \(mimeType(forFileName: cleanName)); name=\"\(encodeHeaderText(cleanName, quoted: true))\"\r\n"
         head += "Content-Disposition: attachment; \(filenameParameters(cleanName))\r\n"
         head += "Content-Transfer-Encoding: base64\r\n"
         head += "\r\n"

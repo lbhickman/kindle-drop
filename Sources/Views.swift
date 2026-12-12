@@ -104,7 +104,7 @@ struct MainView: View {
                     Image(systemName: "book.closed")
                         .font(.system(size: 40, weight: .light))
                         .foregroundColor(.secondary)
-                    Text("Drop an EPUB here")
+                    Text("Drop an EPUB or PDF here")
                         .font(.headline)
                         .foregroundColor(.secondary)
                 }

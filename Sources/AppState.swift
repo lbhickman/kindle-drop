@@ -47,7 +47,7 @@ final class AppState: ObservableObject {
     }
 
     static var version: String {
-        return Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
+        return Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.1.0"
     }
 
     static func looksLikeEmail(_ text: String) -> Bool {
@@ -129,7 +129,8 @@ final class AppState: ObservableObject {
 
     func chooseFiles() {
         let panel = NSOpenPanel()
-        panel.allowedContentTypes = [UTType.epub]
+        panel.allowedContentTypes = Mailer.fileTypes.keys.sorted()
+            .compactMap { UTType(filenameExtension: $0) }
         panel.allowsMultipleSelection = true
         panel.canChooseDirectories = false
         panel.prompt = "Add"
@@ -142,7 +143,7 @@ final class AppState: ObservableObject {
         guard !isSending else { return }
         var skipped: [String] = []
         for url in urls {
-            if url.pathExtension.lowercased() != "epub" {
+            if !Mailer.canSend(url) {
                 skipped.append(url.lastPathComponent)
                 continue
             }
@@ -152,7 +153,7 @@ final class AppState: ObservableObject {
         }
         if !skipped.isEmpty {
             status = StatusMessage(kind: .error,
-                                   text: "\(skipped.joined(separator: ", ")) isn't an EPUB, so it was left out.")
+                                   text: "\(skipped.joined(separator: ", ")) isn't an EPUB or PDF, so it was left out.")
         } else if status?.kind != .working {
             status = nil
         }
