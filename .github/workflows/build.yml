@@ -1,0 +1,43 @@
+name: Build Kindle Drop
+
+# Builds the Mac app on GitHub's Mac machines.
+# Every push makes a downloadable build under Actions; pushing a tag like
+# v1.0.0 also publishes it as a Release with the zipped app attached.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the app
+        run: bash build.sh < /dev/null
+
+      - name: Zip the app
+        run: |
+          VERSION="$(cat VERSION.txt)"
+          ditto -c -k --sequesterRsrc --keepParent "build/Kindle Drop.app" "Kindle-Drop-$VERSION-mac.zip"
+          echo "ZIP=Kindle-Drop-$VERSION-mac.zip" >> "$GITHUB_ENV"
+          ls -lh "Kindle-Drop-$VERSION-mac.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kindle-Drop-mac
+          path: ${{ env.ZIP }}
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$ZIP" \
+            --title "Kindle Drop $GITHUB_REF_NAME" \
+            --notes-file RELEASE_NOTES.md
