@@ -5,7 +5,7 @@
 <p align="center"><b>Send books to your Kindle with one drop.</b><br>
 <a href="https://github.com/lbhickman/kindle-drop/releases/latest/download/Kindle-Drop-mac.zip">Download for Mac</a> · <a href="https://lbhickman.github.io/kindle-drop/">Website</a> · <a href="https://buymeacoffee.com/lbrianhickman">Buy me a coffee</a></p>
 
-Kindle Drop is a small, free Mac app that sends EPUB books to a Kindle. You drop a book on its window, click **Send**, and it emails the book from your Gmail to your Kindle's Send to Kindle address. The app is a couple of megabytes and runs on macOS 12 or newer, on Apple silicon and Intel Macs.
+Kindle Drop is a small, free Mac app that sends EPUB books to a Kindle. You drop a book on its window, click **Send**, and it emails the book from your Gmail to your Kindle's Send to Kindle address. The app is under 1 MB and runs on macOS 12 or newer, on Apple silicon and Intel Macs.
 
 ## Install
 
